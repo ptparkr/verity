@@ -11,6 +11,12 @@
     "build:client": "npm --prefix client run build",
     "build:server": "npm --prefix server run build",
     "build:rust-core": "cargo build --manifest-path rust-core/Cargo.toml --release",
-    "build:all": "npm run build:rust-core && npm run build:server && npm run build:client"
+    "build:all": "npm run build:rust-core && npm run build:server && npm run build:client",
+    "audit": "node scripts/audit.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

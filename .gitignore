@@ -17,3 +17,6 @@ server/dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Audit outputs
+.audit/
