@@ -20,3 +20,6 @@ Thumbs.db
 
 # Audit outputs
 .audit/
+
+# Vitest cache
+.vitest/

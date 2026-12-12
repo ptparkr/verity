@@ -15,7 +15,10 @@
     "audit": "node scripts/audit.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
