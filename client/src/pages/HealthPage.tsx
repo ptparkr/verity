@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { useHealth } from '../hooks/useHealth';
 import { LongevityMap } from '../components/health/LongevityMap';
+import type { HealthCheckin } from '../types';
 
 export function HealthPage() {
   const { todayStatus, longevity, trends, markers, checkins, loading, submitCheckin } = useHealth();
@@ -100,7 +101,7 @@ export function HealthPage() {
   );
 }
 
-function CheckinForm({ onSubmit }: { onSubmit: (data: any) => Promise<any> }) {
+function CheckinForm({ onSubmit }: { onSubmit: (data: Omit<HealthCheckin, 'id' | 'date'>) => Promise<HealthCheckin> }) {
   const [formData, setFormData] = useState({
     sleepHours: 7,
     sleepQuality: 3 as 1 | 2 | 3 | 4 | 5,

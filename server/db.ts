@@ -83,9 +83,7 @@ function ensureOwnerScopedTable(table: string, createSql: string, copySql: strin
 }
 
 export async function initDb(): Promise<Database> {
-  const SQL = await (initSqlJs as any)({
-    locateFile: resolveSqlJsLocateFile,
-  });
+  const SQL = await (initSqlJs as any)({ locateFile: resolveSqlJsLocateFile });
 
   if (fs.existsSync(DB_PATH)) {
     const buffer = fs.readFileSync(DB_PATH);
@@ -155,7 +153,7 @@ export async function initDb(): Promise<Database> {
   // Seed default area colors if empty
   const areaCount = db.prepare("SELECT COUNT(*) as c FROM areas WHERE owner_id = 'guest_legacy'");
   areaCount.step();
-  const count = (areaCount.getAsObject() as any).c;
+  const count = (areaCount.getAsObject() as { c: number }).c;
   areaCount.free();
 
   if (count === 0) {

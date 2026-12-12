@@ -15,7 +15,7 @@ function ensureDefaultAreas(ownerId: string) {
   const countStmt = db.prepare('SELECT COUNT(*) as c FROM areas WHERE owner_id = ?');
   countStmt.bind([ownerId]);
   countStmt.step();
-  const count = (countStmt.getAsObject() as any).c;
+  const count = (countStmt.getAsObject() as { c: number }).c;
   countStmt.free();
 
   if (count > 0) return;
@@ -33,9 +33,9 @@ router.get('/', (req: Request, res: Response) => {
   const db = getDb();
   const stmt = db.prepare('SELECT name, color FROM areas WHERE owner_id = ? ORDER BY name');
   stmt.bind([ownerId]);
-  const areas: any[] = [];
+  const areas: { name: string; color: string }[] = [];
   while (stmt.step()) {
-    areas.push(stmt.getAsObject());
+    areas.push(stmt.getAsObject() as { name: string; color: string });
   }
   stmt.free();
   res.json(areas);

@@ -9,6 +9,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { StatusBanner } from '../components/ui/StatusBanner';
 import { useAreaColors } from '../hooks/useAreaColors';
+import type { HealthCheckin, LeaderboardEntry } from '../types';
 
 type TabId = 'overview' | 'habits' | 'health';
 
@@ -152,7 +153,7 @@ export function AnalyticsPage() {
   );
 }
 
-function StreakLeaderboardSimple({ streaks, getColor }: { streaks: any[]; getColor: (area: string) => string }) {
+function StreakLeaderboardSimple({ streaks, getColor }: { streaks: LeaderboardEntry[]; getColor: (area: string) => string }) {
   const sorted = [...streaks].sort((a, b) => b.currentStreak - a.currentStreak).slice(0, 5);
 
   return (
@@ -170,7 +171,7 @@ function StreakLeaderboardSimple({ streaks, getColor }: { streaks: any[]; getCol
   );
 }
 
-function HealthMetricsPreview({ checkins }: { checkins: any[] }) {
+function HealthMetricsPreview({ checkins }: { checkins: HealthCheckin[] }) {
   if (checkins.length === 0) {
     return (
       <div className="analytics-empty">

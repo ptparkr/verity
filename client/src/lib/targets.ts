@@ -23,7 +23,7 @@ export function getStoredTargets(): Target[] {
 }
 
 function migrateTarget(target: Target): Target {
-  if ((target as any).version === CURRENT_VERSION) return target;
+  if (target.version === CURRENT_VERSION) return target;
   return { ...target, version: CURRENT_VERSION };
 }
 

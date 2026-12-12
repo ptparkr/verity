@@ -100,7 +100,9 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   try {
     return text ? (JSON.parse(text) as T) : (undefined as T);
   } catch (err) {
-    throw new Error(`Invalid JSON response: ${err}`);
+    const error = new Error(`Invalid JSON response: ${err}`);
+    (error as Error & { cause?: unknown }).cause = err;
+    throw error;
   }
 }
 

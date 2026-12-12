@@ -1,6 +1,6 @@
 import type { ConsistencyData, StreakData, Target } from '../types';
 
-export function buildTodayFocusSegments(): any[] {
+export function buildTodayFocusSegments(): never[] {
   return [];
 }
 
