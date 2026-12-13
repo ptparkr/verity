@@ -71,4 +71,33 @@ npm run build:server
 
 # Build Rust Core (optional)
 npm run build:rust-core
+
+# Build everything (Rust core + server + client)
+npm run build:all
 ```
+
+## Audit & Linting
+
+Verity includes an automated audit pipeline that runs TypeScript type-checking, ESLint, Vitest tests, and the production build in sequence:
+
+```bash
+# Run the full audit (tsc + eslint + vitest + build)
+npm run audit
+```
+
+- **TypeScript**: `tsc --noEmit` is run against both `client/` and `server/`
+- **ESLint**: `eslint .` with the `@eslint-react` and `typescript-eslint` rule sets. `dist/` directories are ignored.
+- **Tests**: `vitest run` (test files under `client/src/lib/__tests__/`)
+- **Build**: `npm run build:all` (Rust core + server + client production build)
+
+Audit results are written to `.audit/` (gitignored) with a `summary.json` showing each check's exit code.
+
+## Deployment
+
+This project is hosted on **Vercel**. Pushing to the `main` branch triggers an automatic production deployment:
+
+```bash
+git push origin main
+```
+
+Vercel builds and deploys the client and server via the project's build configuration.
