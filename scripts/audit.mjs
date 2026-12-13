@@ -13,7 +13,7 @@
 // Also writes .audit/summary.json with the exit code of each check.
 
 import { execSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ROOT = process.cwd()
@@ -90,7 +90,7 @@ if (!/^\s*\{/.test(vitestOutput) && existsSync(jsonReport)) {
   vitestOutput = readFileSync(jsonReport, 'utf8')
   try {
     // .vitest/json is a transient vitest artifact; remove it after capturing
-    require('node:fs').unlinkSync(jsonReport)
+    unlinkSync(jsonReport)
   } catch {
     // ignore
   }

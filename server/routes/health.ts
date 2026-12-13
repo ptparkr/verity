@@ -9,6 +9,38 @@ interface LongevityInput {
   steps: number | null;
 }
 
+interface HealthCheckinRow {
+  id: string;
+  date: string;
+  hrv: number | null;
+  sleep_hours: number | null;
+  sleep_quality: number | null;
+  resting_hr: number | null;
+  steps: number | null;
+  energy_level: number | null;
+  mood_score: number | null;
+  notes: string;
+}
+
+interface LongevityRow {
+  avg_hrv: number | null;
+  avg_resting_hr: number | null;
+  avg_sleep: number | null;
+  avg_quality: number | null;
+  avg_steps: number | null;
+}
+
+interface BioMarkerRow {
+  id: string;
+  date: string;
+  vo2_max: number | null;
+  grip_kg: number | null;
+  waist_cm: number | null;
+  weight_kg: number | null;
+  body_fat: number | null;
+  resting_hr_avg: number | null;
+}
+
 export function calculateLongevity(
   input: LongevityInput,
   age: number = 25
@@ -77,7 +109,7 @@ export function getTodayCheckin(ownerId: string) {
   stmt.bind([ownerId, today]);
   
   if (stmt.step()) {
-    const row = stmt.getAsObject() as any;
+    const row = stmt.getAsObject() as unknown as HealthCheckinRow;
     stmt.free();
     return {
       hasCheckedIn: true,
@@ -164,9 +196,20 @@ export function getHealthTrends(metric: string, days: number = 30, ownerId = 'gu
     `);
     stmt.bind([ownerId, startDate, endDate]);
     
-    const results: any[] = [];
+    const results: {
+      id: string;
+      date: string;
+      hrv: number | null;
+      sleepHours: number | null;
+      sleepQuality: number | null;
+      restingHR: number | null;
+      steps: number | null;
+      energyLevel: number | null;
+      moodScore: number | null;
+      notes: string;
+    }[] = [];
     while (stmt.step()) {
-      const row = stmt.getAsObject() as any;
+      const row = stmt.getAsObject() as unknown as HealthCheckinRow;
       results.push({
         id: row.id,
         date: row.date,
@@ -205,7 +248,7 @@ export function getHealthTrends(metric: string, days: number = 30, ownerId = 'gu
   
   const results: { date: string; value: number }[] = [];
   while (stmt.step()) {
-    const row = stmt.getAsObject() as any;
+    const row = stmt.getAsObject() as { date: string; value: number };
     results.push({ date: row.date, value: row.value });
   }
   stmt.free();
@@ -239,7 +282,7 @@ export function getLongevityScore(age: number = 25, ownerId = 'guest_legacy') {
   };
   
   if (stmt.step()) {
-    const row = stmt.getAsObject() as any;
+    const row = stmt.getAsObject() as unknown as LongevityRow;
     input = {
       hrv: row.avg_hrv,
       restingHR: row.avg_resting_hr,
@@ -304,9 +347,18 @@ export function getMarkers(ownerId: string) {
   const stmt = db.prepare('SELECT * FROM bio_markers WHERE owner_id = ? ORDER BY date DESC LIMIT 20');
   stmt.bind([ownerId]);
   
-  const results: any[] = [];
+  const results: {
+    id: string;
+    date: string;
+    vo2MaxEstimate: number | null;
+    gripStrengthKg: number | null;
+    waistCm: number | null;
+    weightKg: number | null;
+    bodyFatPercent: number | null;
+    restingHRAvg: number | null;
+  }[] = [];
   while (stmt.step()) {
-    const row = stmt.getAsObject() as any;
+    const row = stmt.getAsObject() as unknown as BioMarkerRow;
     results.push({
       id: row.id,
       date: row.date,

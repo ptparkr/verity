@@ -1,4 +1,3 @@
-import type { EnergyMoodPoint } from '../../lib/analytics';
 import { energyMoodCorrelation } from '../../lib/analytics';
 import type { HealthCheckin } from '../../types';
 

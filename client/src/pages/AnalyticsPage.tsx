@@ -24,7 +24,6 @@ export function AnalyticsPage() {
   const { getColor } = useAreaColors();
   const {
     weeklyReport,
-    habitAreas,
     areaSummaries,
     consistency,
     streaks,
@@ -159,7 +158,7 @@ function StreakLeaderboardSimple({ streaks, getColor }: { streaks: LeaderboardEn
   return (
     <div className="streak-mini-list">
       {sorted.map((entry, index) => (
-        <div key={entry.habitId || index} className="streak-mini-row">
+        <div key={entry.habitId} className="streak-mini-row">
           <span className="streak-mini-rank">#{index + 1}</span>
           <span className="streak-mini-name">{entry.name}</span>
           <span className="streak-mini-streak" style={{ color: getColor(entry.area) }}>

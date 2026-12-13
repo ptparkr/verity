@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { toDateStr, formatDate } from '../lib/dateUtils';
+import { formatDate } from '../lib/dateUtils';
 
 interface Props {
-  habitId: string;
   name: string;
-  area: string;
   areaColor: string;
   checked: boolean;
   scheduled: boolean;
@@ -23,9 +21,7 @@ function hexToRgba(hex: string, alpha: number): string {
 }
 
 export function HabitCheckin({
-  habitId,
   name,
-  area,
   areaColor,
   checked,
   scheduled,
@@ -70,9 +66,9 @@ export function HabitCheckin({
       </div>
 
       <div className="mini-trail">
-        {last7Days.map((day, i) => (
+        {last7Days.map((day) => (
           <div
-            key={i}
+            key={day.date}
             className={`mini-trail-cell ${day.completed ? 'completed' : ''} ${day.scheduled && !day.completed ? 'missed' : ''}`}
             style={day.completed ? { background: areaColor } : day.scheduled ? { background: hexToRgba(areaColor, 0.15) } : undefined}
             title={`${formatDate(day.date)}: ${day.completed ? 'Done' : day.scheduled ? 'Missed' : 'Not scheduled'}`}

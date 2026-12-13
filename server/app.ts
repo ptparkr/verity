@@ -42,7 +42,7 @@ export function createServerApp() {
   app.use('/api/utils', utilsRouter);
   app.use('/api/health', healthRouter);
 
-  app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((error: unknown, _req: Request, res: Response) => {
     const message = error instanceof Error ? error.message : 'Unexpected server error';
     res.status(500).json({ error: message });
   });

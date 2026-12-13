@@ -20,7 +20,7 @@ export function useDashboard() {
   const [weekly, setWeekly] = useState<WeeklyData | null>(() => getWeeklyMatrixFromLocal(ownerId));
   const [areas, setAreas] = useState<AreaSummary[]>(() => getAreasFromLocal(ownerId));
   const [consistency, setConsistency] = useState<ConsistencyData | null>(() => getConsistencyFromLocal(ownerId));
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const syncFromLocal = useCallback(() => {

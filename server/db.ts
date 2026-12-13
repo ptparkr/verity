@@ -62,6 +62,7 @@ function addColumnIfMissing(table: string, definition: string): void {
     db.run(`ALTER TABLE ${table} ADD COLUMN ${definition}`);
   } catch {
     // Column likely already exists.
+    void 0;
   }
 }
 
@@ -82,8 +83,12 @@ function ensureOwnerScopedTable(table: string, createSql: string, copySql: strin
   db.run(`DROP TABLE ${table}_legacy`);
 }
 
+type InitSqlJs = (
+  config?: { locateFile: (file: string) => string }
+) => Promise<{ Database: new (buffer?: Uint8Array | string) => Database; [key: string]: unknown }>;
+
 export async function initDb(): Promise<Database> {
-  const SQL = await (initSqlJs as any)({ locateFile: resolveSqlJsLocateFile });
+  const SQL = await (initSqlJs as InitSqlJs)({ locateFile: resolveSqlJsLocateFile });
 
   if (fs.existsSync(DB_PATH)) {
     const buffer = fs.readFileSync(DB_PATH);
@@ -105,7 +110,9 @@ export async function initDb(): Promise<Database> {
           db = new SQL.Database(buffer);
           loadedFromSeed = true;
           break;
-        } catch {}
+        } catch {
+          // Ignore missing seed file; falls back to an empty database below.
+        }
       }
     }
     if (!loadedFromSeed) {

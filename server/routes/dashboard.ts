@@ -5,25 +5,25 @@ import { toDateStr, getDaysAgo, getCurrentTimeInfo } from '../utils/time';
 
 const router = Router();
 
-function queryAll(sql: string, params: any[] = []): any[] {
+function queryAll(sql: string, params: unknown[] = []): Record<string, unknown>[] {
   const db = getDb();
   const stmt = db.prepare(sql);
   if (params.length) stmt.bind(params);
-  const rows: any[] = [];
+  const rows: Record<string, unknown>[] = [];
   while (stmt.step()) {
-    rows.push(stmt.getAsObject());
+    rows.push(stmt.getAsObject() as Record<string, unknown>);
   }
   stmt.free();
   return rows;
 }
 
-function queryOne(sql: string, params: any[] = []): any | null {
+function queryOne(sql: string, params: unknown[] = []): Record<string, unknown> | null {
   const db = getDb();
   const stmt = db.prepare(sql);
   if (params.length) stmt.bind(params);
-  let row = null;
+  let row: Record<string, unknown> | null = null;
   if (stmt.step()) {
-    row = stmt.getAsObject();
+    row = stmt.getAsObject() as Record<string, unknown>;
   }
   stmt.free();
   return row;
@@ -76,7 +76,7 @@ router.get('/streaks', (req: Request, res: Response) => {
   const habits = queryAll('SELECT id, name, area FROM habits WHERE owner_id = ?', [ownerId]);
   const streaks = habits.map(h => {
     const rows = queryAll('SELECT date FROM checkins WHERE habit_id = ? AND owner_id = ? ORDER BY date', [h.id, ownerId]);
-    const dates = rows.map((r: any) => r.date);
+    const dates = rows.map((r) => r.date as string);
     return {
       habitId: h.id,
       name: h.name,
@@ -107,7 +107,7 @@ router.get('/weekly', (req: Request, res: Response) => {
       'SELECT date FROM checkins WHERE habit_id = ? AND owner_id = ? AND date >= ? AND date <= ?',
       [h.id, ownerId, weekDates[0], weekDates[6]]
     );
-    const checkedDates = new Set(rows.map((r: any) => r.date));
+    const checkedDates = new Set(rows.map((r) => r.date as string));
     return {
       habitId: h.id,
       name: h.name,
@@ -132,13 +132,17 @@ router.get('/areas', (req: Request, res: Response) => {
     GROUP BY h.area
   `, [thirtyDaysAgo, ownerId]);
 
-  const result = areas.map((a: any) => ({
-    area: a.area,
-    habitCount: a.total,
-    checkins: a.checked,
-    possible: a.total * 30,
-    percentage: a.total > 0 ? Math.round((a.checked / (a.total * 30)) * 100) : 0,
-  }));
+  const result = areas.map((a) => {
+    const total = a.total as number;
+    const checked = a.checked as number;
+    return {
+      area: a.area as string,
+      habitCount: total,
+      checkins: checked,
+      possible: total * 30,
+      percentage: total > 0 ? Math.round((checked / (total * 30)) * 100) : 0,
+    };
+  });
   res.json(result);
 });
 
@@ -154,8 +158,8 @@ router.get('/consistency', (req: Request, res: Response) => {
     WHERE date >= ? AND owner_id = ?
   `, [ownerId, thirtyDaysAgo, ownerId]);
 
-  const totalHabits = row?.total_habits || 0;
-  const totalCheckins = row?.total_checkins || 0;
+  const totalHabits = (row?.total_habits as number) || 0;
+  const totalCheckins = (row?.total_checkins as number) || 0;
   const possible = totalHabits * 30;
   const percentage = possible > 0 ? Math.round((totalCheckins / possible) * 100) : 0;
   res.json({

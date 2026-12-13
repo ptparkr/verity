@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import { nanoid } from 'nanoid';
 import { getOwnerId } from '../auth';
 import { getDb, saveDb } from '../db';
-import { toDateStr, addDays, startOfDay } from '../utils/time';
+import { toDateStr, addDays } from '../utils/time';
 
 const router = Router();
 
@@ -12,9 +12,9 @@ router.get('/', (req: Request, res: Response) => {
   const db = getDb();
   const stmt = db.prepare('SELECT * FROM habits WHERE owner_id = ? ORDER BY area, created_at');
   stmt.bind([ownerId]);
-  const habits: any[] = [];
+  const habits: Record<string, unknown>[] = [];
   while (stmt.step()) {
-    habits.push(stmt.getAsObject());
+    habits.push(stmt.getAsObject() as Record<string, unknown>);
   }
   stmt.free();
   res.json(habits);
@@ -52,9 +52,9 @@ router.get('/all/checkins', (req: Request, res: Response) => {
   // Get all habits
   const habitsStmt = db.prepare('SELECT id, name, area, target_days FROM habits WHERE owner_id = ? ORDER BY area, created_at');
   habitsStmt.bind([ownerId]);
-  const habits: any[] = [];
+  const habits: Record<string, unknown>[] = [];
   while (habitsStmt.step()) {
-    habits.push(habitsStmt.getAsObject());
+    habits.push(habitsStmt.getAsObject() as Record<string, unknown>);
   }
   habitsStmt.free();
   
@@ -74,7 +74,7 @@ router.get('/all/checkins', (req: Request, res: Response) => {
   // Build response with checkins embedded
   const results = habits.map(habit => ({
     ...habit,
-    checkins: checkinsMap[habit.id] || [],
+    checkins: checkinsMap[habit.id as string] || [],
   }));
   
   res.json(results);
@@ -167,13 +167,9 @@ router.get('/:id/streak', (req: Request, res: Response) => {
   let currentStreak = 0;
   const today = toDateStr(new Date());
   const yesterday = toDateStr(addDays(new Date(), -1));
-  
-  let cursorDate = today;
-  if (!dates.includes(today) && !dates.includes(yesterday)) {
-    // No checkin today or yesterday, current streak is 0
-    cursorDate = '';
-  } else {
-    cursorDate = dates.includes(today) ? today : yesterday;
+
+  if (dates.includes(today) || dates.includes(yesterday)) {
+    let cursorDate = dates.includes(today) ? today : yesterday;
     while (dates.includes(cursorDate)) {
       currentStreak++;
       cursorDate = toDateStr(addDays(cursorDate, -1));

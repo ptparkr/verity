@@ -62,7 +62,7 @@ export function useHabits() {
     board.sort((a, b) => b.currentStreak - a.currentStreak);
     return board;
   });
-  const [loading, setLoading] = useState(false);
+  const [loading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const applyHabitData = useCallback((habitsList: Habit[], checkinsDict: Record<string, string[]>) => {
@@ -90,7 +90,7 @@ export function useHabits() {
     setLeaderboard(board);
   }, []);
 
-  const load = useCallback(async (_forceRefresh = false) => {
+  const load = useCallback(async () => {
     setError(null);
 
     // 1. Load instantly from local persistent storage

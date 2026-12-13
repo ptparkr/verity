@@ -84,7 +84,7 @@ export function HabitsPage() {
         const nextAreas = areas.filter(a => a !== areaToDelete);
         setArea(nextAreas.length > 0 ? nextAreas[0] : '');
       }
-      await refresh(true);
+      await refresh();
     }
   };
 
@@ -372,9 +372,7 @@ export function HabitsPage() {
                     return (
                       <HabitCheckin
                         key={h.id}
-                        habitId={h.id}
                         name={h.name}
-                        area={h.area}
                         areaColor={getColor(h.area)}
                         checked={isCheckedToday(h.id)}
                         scheduled={isScheduledToday(h.id)}

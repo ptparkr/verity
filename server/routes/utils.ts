@@ -12,7 +12,7 @@ router.get('/time', (_req: Request, res: Response) => {
   try {
     const timeInfo = getCurrentTimeInfo();
     res.json(timeInfo);
-  } catch (error) {
+  } catch {
     res.status(500).json({ error: 'Failed to retrieve time information' });
   }
 });

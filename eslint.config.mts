@@ -8,4 +8,11 @@ export default defineConfig([
   { files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"], plugins: { js }, extends: ["js/recommended"], languageOptions: { globals: globals.browser } },
   tseslint.configs.recommended,
   eslintReact.configs["recommended-typescript"],
+  {
+    ignores: ["server/dist/**", "client/dist/**", "node_modules/**"],
+  },
+  {
+    files: ["scripts/audit.mjs"],
+    languageOptions: { globals: { ...globals.browser, ...globals.node } },
+  },
 ]);
