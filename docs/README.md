@@ -1,5 +1,13 @@
 # Verity
 
+## ⚠️ Archived — No Longer Maintained
+
+This repository is **archived**. I'm no longer inspired to work on this project or iterate over the bugs, so I'm archiving the repo as-is. Expect bugs, incomplete features, and no further updates, issues, or pull requests.
+
+Feel free to fork or use the code however you like, but it is provided without support.
+
+---
+
 > Most self-tracking apps show you *what you did* (counts, streaks, raw percentages).
 > Verity shows you *what it's compounding into* — one honest, slowly-moving number per life area, plus a composite score, backed by an Exponential Moving Average (EMA).
 
